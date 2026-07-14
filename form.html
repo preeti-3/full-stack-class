@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <form id="loginForm">
+        <input type="email" name="email" id="email" placeholder="Type your email...">
+        <input type="password" name="password" id="password" placeholder="Type your password...">
+        <p id="error"></p>
+        <button type="submit">Login</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('loginForm')
+        const error = document.getElementById('error')
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault()
+            const email = document.getElementById('email').value
+            const password = document.getElementById('password').value
+            if (email === "") {
+                // alert("Email is required")
+                error.innerHTML = "Email is required"
+            }
+            else if (password.length <= 6) {
+                // alert("password must be atleast 6 char")
+                error.innerHTML = "password must be atleast 6 char"
+            } else {
+                error.innerHTML = ""
+                const previousData = localStorage.getItem('loginData')
+                const formData = { email, password }
+                if (previousData) {
+                    const data = JSON.parse(previousData)
+                    data.push(formData)
+                    localStorage.setItem("loginData", JSON.stringify(data))
+                } else {
+                    localStorage.setItem("loginData", JSON.stringify([formData]))
+                }
+                console.log(JSON.parse(previousData), "previousData")
+                // const data = { email: email, password: password }
+                // localStorage.setItem("email", JSON.stringify(data))
+                // console.log(email, password)
+                // console.log("Form submitted")
+            }
+        })
+
+    </script>
+</body>
+
+</html>

@@ -24,3 +24,32 @@
    background-color: red;
    border: 2px solid black;
 }
+
+.card {
+   border: 1px solid black;
+   padding: 20px;
+}
+
+.gallery {
+   display: grid;
+   grid-template-columns: auto auto auto;
+}
+
+@media (max-width:768px) {
+   .gallery {
+      grid-template-columns: auto auto;
+   }
+
+   .box-parent{
+      display: none;
+   }
+}
+@media (max-width:576px) {
+   .gallery {
+      grid-template-columns: auto;
+   }
+
+   .box-parent{
+      display: flex;
+   }
+}
